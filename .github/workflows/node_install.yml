@@ -1,0 +1,32 @@
+name: Node Installation and Sequence Jobs
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install-node:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Verify Node installation
+        run: node -v
+
+  second-job:
+    needs: install-node
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print message after Node is installed
+        run: echo "Node.js has been installed successfully! Running the second job..."
+      
+      - name: Custom step
+        run: |
+          echo "Aquí puedes agregar cualquier otro comando."
+          echo "Por ejemplo, ejecutar npm install o un script."
